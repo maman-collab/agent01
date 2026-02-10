@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Embedded Messaging</title>
 </head>
+
+    
 <body>
     <!-- Salesforce Embedded Messaging code -->
     <script>
@@ -18,5 +20,28 @@
         };
     </script>
     <div id="embedded-messaging-container"></div>
+
+    <script type='text/javascript'>
+	function initEmbeddedMessaging() {
+		try {
+			embeddedservice_bootstrap.settings.language = 'ja'; // For example, enter 'en' or 'en-US'
+
+			embeddedservice_bootstrap.init(
+				'00DBS000005AMij',
+				'PJWebMsg',
+				'https://parkourjapan--testsa.sandbox.my.site.com/ESWPJWebMsg1770608742989',
+				{
+					scrt2URL: 'https://parkourjapan--testsa.sandbox.my.salesforce-scrt.com'
+				}
+			);
+		} catch (err) {
+			console.error('Error loading Embedded Messaging: ', err);
+		}
+	};
+</script>
+<script type='text/javascript' src='https://parkourjapan--testsa.sandbox.my.site.com/ESWPJWebMsg1770608742989/assets/js/bootstrap.min.js' onload='initEmbeddedMessaging()'></script>
+
+
+
 </body>
 </html>
